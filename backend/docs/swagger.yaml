@@ -1,0 +1,40 @@
+openapi: 3.0.0
+info:
+  title: Traveloop API
+  description: API Docs for Traveloop Backend
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api/v1
+    description: Development Server
+paths:
+  /auth/login:
+    post:
+      summary: User Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Successful login
+  /trips:
+    get:
+      summary: Get all trips for logged in user
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: A list of trips
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
